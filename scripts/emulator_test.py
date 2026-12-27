@@ -96,6 +96,8 @@ def order(text):
 try:
     api = int(sh("getprop ro.build.version.sdk"))
     print("API", api)
+    # Les plantages du lanceur de l'émulateur ne doivent pas masquer notre écran.
+    sh("settings put global hide_error_dialogs 1")
     sh("settings put system accelerometer_rotation 0; settings put system user_rotation 0")
     # Comme en vrai : le téléphone est déjà en Wi-Fi quand on ouvre l'application.
     wait("Wi-Fi connecté", lambda: "inet " in sh("ip -4 addr show wlan0", check=False), 90)

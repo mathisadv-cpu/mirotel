@@ -25,6 +25,7 @@ def version():
 
 
 try:
+    sh("settings put global hide_error_dialogs 1")
     subprocess.run(["adb", "install", "-r", apk], check=True)
     assert version() == "0.0.1", version()
     sh(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")

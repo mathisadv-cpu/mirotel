@@ -4,7 +4,7 @@ Affichez l'écran de votre téléphone Android sur votre PC Windows, par le Wi-F
 
 **[Télécharger la dernière version](https://github.com/mathisadv-cpu/mirotel/releases/latest)** : le fichier `-Setup.exe` pour le PC, le fichier `.apk` pour le téléphone.
 
-![Fenêtre de MiroTel sur le PC](docs/pc.png)
+<p><img src="docs/pc.png" alt="Fenêtre de MiroTel sur le PC, avec le code et les réglages" width="560"> <img src="docs/telephone.png" alt="MiroTel sur le téléphone, avec la liste des PC et le champ du code" width="200"></p>
 
 Il faut Windows 10 ou 11 (64 bits) et Android 8 ou plus récent. MiroTel transmet l'image, pas le son, et ne permet pas de commander le téléphone depuis le PC.
 
@@ -90,5 +90,7 @@ git commit -am "Version 1.0.1"
 git tag v1.0.1
 git push origin main v1.0.1
 ```
+
+La clé de signature Android est dans les secrets du dépôt (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`). Gardez-en une copie : sans elle, les téléphones refusent les mises à jour.
 
 GitHub compile, teste sur émulateur, puis publie l'installateur et l'APK. Les applications déjà installées les trouvent ensuite toutes seules.
