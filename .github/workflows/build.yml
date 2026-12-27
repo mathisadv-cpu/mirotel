@@ -20,6 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: core-${{ hashFiles('Cargo.lock') }}
       - run: cargo test --locked -p mirotel-core
       - run: cargo build --locked -p mirotel-core --example recv
       - uses: actions/upload-artifact@v4
@@ -39,6 +46,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.3"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: android-${{ hashFiles('Cargo.lock') }}
       - run: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
       - name: Partie Rust
         run: ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}" bash scripts/build-android-libs.sh
@@ -107,12 +121,32 @@ jobs:
           path: resultats
           if-no-files-found: ignore
 
+  windows-tests:
+    name: Tests Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: windows-tests-${{ hashFiles('Cargo.lock') }}
+      - run: cargo test --locked -p mirotel
+
   windows:
     name: Installateur Windows
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
-      - run: cargo test --locked -p mirotel
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: windows-${{ hashFiles('Cargo.lock') }}
       - run: cargo build --locked --release -p mirotel
         env:
           # Aucune bibliothèque Visual C++ à installer à part.
@@ -150,7 +184,7 @@ jobs:
   release:
     name: Publication
     if: github.ref_type == 'tag'
-    needs: [core, android, emulator, windows]
+    needs: [core, android, emulator, windows, windows-tests]
     runs-on: ubuntu-latest
     permissions:
       contents: write

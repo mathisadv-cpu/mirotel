@@ -52,7 +52,8 @@ def wait(what, test, seconds=40):
     end = time.time() + seconds
     while time.time() < end:
         r = test()
-        if r:
+        # Un élément XML sans enfant vaut « faux » en Python.
+        if r is not None and r is not False:
             print(f"OK  {what}", flush=True)
             return r
         time.sleep(0.5)
@@ -64,8 +65,9 @@ def fill(rid, text):
     time.sleep(0.5)
     sh("input keyevent KEYCODE_MOVE_END " + "KEYCODE_DEL " * 16)
     sh(f"input text {text}")
-    sh("input keyevent KEYCODE_ESCAPE")
-    time.sleep(0.5)
+    if "mInputShown=true" in sh("dumpsys input_method"):
+        sh("input keyevent KEYCODE_BACK")
+    time.sleep(1)
 
 
 log = []
