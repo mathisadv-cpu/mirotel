@@ -20,8 +20,11 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.ConnectException;
 import java.net.HttpURLConnection;
+import java.net.SocketTimeoutException;
 import java.net.URL;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Locale;
@@ -64,6 +67,8 @@ final class Updater {
                     File apk = download(r);
                     main.post(() -> listener.onReady(r.version, apk));
                 }
+            } catch (UnknownHostException | ConnectException | SocketTimeoutException e) {
+                status(context.getString(R.string.update_failed, context.getString(R.string.update_offline)));
             } catch (Exception e) {
                 status(context.getString(R.string.update_failed, String.valueOf(e.getMessage())));
             } finally {

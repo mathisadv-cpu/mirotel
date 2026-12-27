@@ -121,23 +121,12 @@ jobs:
           path: resultats
           if-no-files-found: ignore
 
-  windows-tests:
-    name: Tests Windows
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: windows-tests-${{ hashFiles('Cargo.lock') }}
-      - run: cargo test --locked -p mirotel
-
   windows:
     name: Installateur Windows
     runs-on: windows-latest
+    env:
+      # Aucune bibliothèque Visual C++ à installer à part.
+      RUSTFLAGS: -C target-feature=+crt-static
     steps:
       - uses: actions/checkout@v5
       - uses: actions/cache@v4
@@ -147,10 +136,8 @@ jobs:
             ~/.cargo/git
             target
           key: windows-${{ hashFiles('Cargo.lock') }}
+      - run: cargo test --locked --release -p mirotel
       - run: cargo build --locked --release -p mirotel
-        env:
-          # Aucune bibliothèque Visual C++ à installer à part.
-          RUSTFLAGS: -C target-feature=+crt-static
       - name: Installateur
         shell: pwsh
         run: |
@@ -184,7 +171,7 @@ jobs:
   release:
     name: Publication
     if: github.ref_type == 'tag'
-    needs: [core, android, emulator, windows, windows-tests]
+    needs: [core, android, emulator, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write

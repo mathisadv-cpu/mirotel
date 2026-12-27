@@ -210,6 +210,17 @@ mod tests {
         assert!(parse_release("pas du json", "1.0.0").is_err());
     }
 
+    /// Télécharge et vérifie vraiment la dernière version publiée, sans l'installer.
+    #[test]
+    #[ignore = "demande Internet et une version publiée"]
+    fn downloads_and_verifies_latest() {
+        let url = format!("https://api.github.com/repos/{REPO}/releases/latest");
+        let body = agent().get(&url).call().unwrap().body_mut().read_to_string().unwrap();
+        let r = parse_release(&body, "0.0.1").unwrap().unwrap();
+        let file = download(&r, |_| ()).unwrap();
+        println!("{} : {} octets", r.version, std::fs::metadata(file).unwrap().len());
+    }
+
     /// Requête réelle vers GitHub : vérifie TLS et le format de réponse.
     #[test]
     #[ignore = "demande Internet"]
