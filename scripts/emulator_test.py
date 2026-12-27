@@ -142,11 +142,21 @@ try:
     wait("résolution changée depuis le PC", lambda: len(videos()) > n and min(videos()[-1]) == 480)
     time.sleep(2)
 
+    # Rester connecté sans rien afficher de nouveau pendant plus de 15 s.
+    time.sleep(18)
+    assert not any(l.startswith("DECONNECTE") for l in log), "liaison perdue au repos"
+
     n = len(videos())
+    sh(f"am start -W -n {PKG}/.MainActivity")
     sh("settings put system user_rotation 1")
+    time.sleep(5)
+    if len(videos()) == n:
+        print(sh("dumpsys input | grep -i orientation; settings get system user_rotation", check=False))
+        sh("settings put system accelerometer_rotation 1")
+        adb("emu", "rotate")
     wait("rotation suivie", lambda: len(videos()) > n and videos()[-1][0] > videos()[-1][1])
     time.sleep(3)
-    sh("settings put system user_rotation 0")
+    sh("settings put system accelerometer_rotation 0; settings put system user_rotation 0")
     time.sleep(3)
 
     sh(f"am start -W -n {PKG}/.MainActivity")

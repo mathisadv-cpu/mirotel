@@ -34,6 +34,7 @@
     <string name="update_ready">La version %1$s est prête.</string>
     <string name="update_install">Installer</string>
     <string name="update_failed">Échec de la mise à jour : %1$s</string>
+    <string name="update_offline">pas de connexion Internet</string>
     <string name="update_corrupt">fichier corrompu</string>
     <string name="update_incomplete">fichiers de la nouvelle version introuvables</string>
     <string name="update_cancelled">Installation annulée.</string>

@@ -7,6 +7,9 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.media.projection.MediaProjectionManager;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -146,6 +149,7 @@ public final class MainActivity extends Activity {
     private void searchLoop() {
         while (searcher == Thread.currentThread()) {
             if (CastService.activePc == null) {
+                useLocalNetwork();
                 String result = Native.search(1500);
                 runOnUiThread(() -> showPcs(result));
             }
@@ -155,6 +159,24 @@ public final class MainActivity extends Activity {
                 return;
             }
         }
+    }
+
+    /**
+     * Passe par le Wi-Fi même s'il n'a pas Internet : sinon Android choisit le
+     * réseau mobile, qui ne mène pas au PC. Sans Wi-Fi (partage de connexion),
+     * on laisse le choix par défaut.
+     */
+    @SuppressWarnings("deprecation")
+    private void useLocalNetwork() {
+        ConnectivityManager manager = getSystemService(ConnectivityManager.class);
+        Network local = null;
+        for (Network n : manager.getAllNetworks()) {
+            NetworkCapabilities c = manager.getNetworkCapabilities(n);
+            if (c == null || c.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) continue;
+            if (c.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
+                    || c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) local = n;
+        }
+        manager.bindProcessToNetwork(local);
     }
 
     private void showPcs(String result) {
@@ -223,6 +245,7 @@ public final class MainActivity extends Activity {
         connecting = true;
         refresh();
         new Thread(() -> {
+            useLocalNetwork();
             long id = Native.connect(host, port, typedCode, Build.MANUFACTURER + " " + Build.MODEL);
             runOnUiThread(() -> connected(id, name));
         }, "connexion").start();

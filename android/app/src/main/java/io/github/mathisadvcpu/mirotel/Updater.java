@@ -4,6 +4,8 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInstaller;
+import android.net.ConnectivityManager;
+import android.net.Network;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -74,8 +76,11 @@ final class Updater {
         main.post(() -> listener.onStatus(text));
     }
 
-    private static HttpURLConnection open(String url) throws IOException {
-        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+    /** Par le réseau qui a Internet, même si la projection passe par un Wi-Fi qui n'en a pas. */
+    private HttpURLConnection open(String url) throws IOException {
+        Network internet = context.getSystemService(ConnectivityManager.class).getActiveNetwork();
+        if (internet == null) throw new IOException(context.getString(R.string.update_offline));
+        HttpURLConnection c = (HttpURLConnection) internet.openConnection(new URL(url));
         c.setConnectTimeout(10_000);
         c.setReadTimeout(20_000);
         c.setRequestProperty("User-Agent", "MiroTel");
