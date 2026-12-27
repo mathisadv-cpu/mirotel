@@ -97,6 +97,9 @@ try:
     api = int(sh("getprop ro.build.version.sdk"))
     print("API", api)
     sh("settings put system accelerometer_rotation 0; settings put system user_rotation 0")
+    # Comme en vrai : le téléphone est déjà en Wi-Fi quand on ouvre l'application.
+    wait("Wi-Fi connecté", lambda: "inet " in sh("ip -4 addr show wlan0", check=False), 90)
+    time.sleep(3)
     adb("install", "-r", apk)
     sh(f"appops set {PKG} PROJECT_MEDIA allow", check=False)
     if api >= 33:
