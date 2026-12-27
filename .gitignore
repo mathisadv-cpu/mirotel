@@ -1,0 +1,10 @@
+/target
+/dist
+*.jks
+*.p12
+.gradle/
+/android/app/build/
+/android/build/
+/android/app/src/main/jniLibs/
+local.properties
+/cle-signature/

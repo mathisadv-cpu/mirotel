@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/pc", "crates/android"]
+
+[workspace.package]
+version = "1.0.0"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# Le chiffrement et la copie d'images doivent rester rapides même en développement.
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MiroTel</string>
+    <string name="title">Projeter sur un PC</string>
+    <string name="intro">Ouvrez MiroTel sur le PC, puis saisissez ici le code affiché.</string>
+    <string name="searching">Recherche des PC sur ce Wi-Fi…</string>
+    <string name="choose_pc">Choisissez votre PC</string>
+    <string name="pc_item">%1$s (%2$s)</string>
+    <string name="address_label">PC absent de la liste ? Son adresse :</string>
+    <string name="address_hint">ex. 192.168.1.20</string>
+    <string name="code_label">Code affiché sur le PC</string>
+    <string name="code_hint">6 chiffres</string>
+    <string name="connect">Se connecter</string>
+    <string name="connecting">Connexion…</string>
+    <string name="keep_awake">Garder l\'écran allumé pendant la projection</string>
+    <string name="casting_to">Projection sur %1$s</string>
+    <string name="casting_help">Vous pouvez quitter MiroTel : la projection continue. La résolution, les images par seconde et le débit se règlent sur le PC.</string>
+    <string name="stop">Arrêter</string>
+    <string name="channel">Projection en cours</string>
+    <string name="unreachable">PC injoignable. Vérifiez que MiroTel y est ouvert et que les deux appareils sont sur le même Wi-Fi.</string>
+    <string name="wrong_code">Code incorrect. Vérifiez celui affiché sur le PC.</string>
+    <string name="busy">Un autre téléphone est déjà connecté à ce PC.</string>
+    <string name="bad_version">Les versions sont différentes. Mettez MiroTel à jour sur les deux appareils.</string>
+    <string name="bad_address">Adresse incorrecte. Exemple : 192.168.1.20</string>
+    <string name="capture_refused">Android n\'a pas autorisé le partage de l\'écran.</string>
+    <string name="stream_failed">La projection s\'est arrêtée : %1$s</string>
+    <string name="updates">Mises à jour</string>
+    <string name="auto_update">Mises à jour automatiques</string>
+    <string name="version">Version installée : %1$s</string>
+    <string name="update_check">Rechercher une mise à jour</string>
+    <string name="update_checking">Recherche en cours…</string>
+    <string name="update_none">MiroTel est à jour.</string>
+    <string name="update_downloading">Téléchargement de la version %1$s : %2$d %%</string>
+    <string name="update_ready">La version %1$s est prête.</string>
+    <string name="update_install">Installer</string>
+    <string name="update_failed">Échec de la mise à jour : %1$s</string>
+    <string name="update_corrupt">fichier corrompu</string>
+    <string name="update_incomplete">fichiers de la nouvelle version introuvables</string>
+    <string name="update_cancelled">Installation annulée.</string>
+    <string name="update_permission">Autorisez MiroTel à installer des applications, puis revenez ici.</string>
+</resources>

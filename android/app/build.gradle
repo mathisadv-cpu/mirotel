@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+// La version est celle du Cargo.toml : un seul endroit à modifier.
+def version = (file('../../Cargo.toml').text =~ /(?m)^version = "(\d+)\.(\d+)\.(\d+)"/)[0]
+def keystorePath = System.getenv('MIROTEL_KEYSTORE')
+
+android {
+    namespace 'io.github.mathisadvcpu.mirotel'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.mathisadvcpu.mirotel'
+        minSdk 26
+        targetSdk 35
+        versionName "${version[1]}.${version[2]}.${version[3]}"
+        versionCode version[1].toInteger() * 1000000 + version[2].toInteger() * 1000 + version[3].toInteger()
+    }
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv('MIROTEL_KEYSTORE_PASSWORD')
+                keyAlias 'mirotel'
+                keyPassword System.getenv('MIROTEL_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.findByName('release') ?: signingConfigs.debug }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    lint { abortOnError true; checkReleaseBuilds true }
+}
